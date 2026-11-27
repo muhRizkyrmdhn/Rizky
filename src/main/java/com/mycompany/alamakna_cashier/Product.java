@@ -84,4 +84,12 @@ public class Product {
 
     public Boolean getAvailable() { return available; }
     public void setAvailable(Boolean available) { this.available = available; }
+
+    public void setIsAvailable(boolean b) {
+        this.available = b;
+    }
+
+    public boolean isAvailable() {
+        return Boolean.TRUE.equals(this.available);
+    }
 }

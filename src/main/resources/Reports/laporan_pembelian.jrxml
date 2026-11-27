@@ -1,0 +1,115 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="laporan_pembelian" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="b1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5e">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Koneksi_Alamakna"/>
+	<query language="sql"><![CDATA[SELECT id, transaction_code, customer_name, items_summary, total_price, payment_method, payment_status FROM transactions ORDER BY id DESC]]></query>
+	<field name="id" class="java.lang.Integer"/>
+	<field name="transaction_code" class="java.lang.String"/>
+	<field name="customer_name" class="java.lang.String"/>
+	<field name="items_summary" class="java.lang.String"/>
+	<field name="total_price" class="java.lang.Double"/>
+	<field name="payment_method" class="java.lang.String"/>
+	<field name="payment_status" class="java.lang.String"/>
+	<variable name="TOTAL_PENDAPATAN" calculation="Sum" class="java.lang.Double">
+		<expression><![CDATA[$F{total_price}]]></expression>
+	</variable>
+	<title height="55">
+		<element kind="staticText" uuid="11111111-2222-3333-4444-555555555501" x="0" y="0" width="802" height="25" fontSize="15.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[LAPORAN TRANSAKSI PEMBELIAN PELANGGAN - ALAMAKNA COFFEE]]></text>
+		</element>
+		<element kind="textField" uuid="11111111-2222-3333-4444-555555555502" x="0" y="28" width="802" height="18" fontSize="9.5" pattern="'Tanggal Cetak: 'dd/MM/yyyy HH:mm" hTextAlign="Center">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<columnHeader height="26">
+		<element kind="staticText" uuid="22222222-3333-4444-5555-666666666601" x="0" y="0" width="115" height="26" fontSize="9.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Kode Transaksi]]></text>
+		</element>
+		<element kind="staticText" uuid="22222222-3333-4444-5555-666666666602" x="115" y="0" width="115" height="26" fontSize="9.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Pelanggan]]></text>
+		</element>
+		<element kind="staticText" uuid="22222222-3333-4444-5555-666666666603" x="230" y="0" width="272" height="26" fontSize="9.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Rincian Produk / Custom Blend]]></text>
+		</element>
+		<element kind="staticText" uuid="22222222-3333-4444-5555-666666666604" x="502" y="0" width="90" height="26" fontSize="9.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Total (Rp)]]></text>
+		</element>
+		<element kind="staticText" uuid="22222222-3333-4444-5555-666666666605" x="592" y="0" width="100" height="26" fontSize="9.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Metode Bayar]]></text>
+		</element>
+		<element kind="staticText" uuid="22222222-3333-4444-5555-666666666606" x="692" y="0" width="110" height="26" fontSize="9.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Status]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="28">
+			<element kind="textField" uuid="33333333-4444-5555-6666-777777777701" x="0" y="0" width="115" height="28" fontSize="8.5" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<expression><![CDATA[$F{transaction_code}]]></expression>
+			</element>
+			<element kind="textField" uuid="33333333-4444-5555-6666-777777777702" x="115" y="0" width="115" height="28" fontSize="9.0" vTextAlign="Middle">
+				<box leftPadding="5">
+					<pen lineWidth="0.5"/>
+				</box>
+				<expression><![CDATA[$F{customer_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="33333333-4444-5555-6666-777777777703" x="230" y="0" width="272" height="28" fontSize="8.5" vTextAlign="Middle">
+				<box leftPadding="5">
+					<pen lineWidth="0.5"/>
+				</box>
+				<expression><![CDATA[$F{items_summary}]]></expression>
+			</element>
+			<element kind="textField" uuid="33333333-4444-5555-6666-777777777704" x="502" y="0" width="90" height="28" fontSize="9.0" pattern="#,##0" hTextAlign="Right" vTextAlign="Middle">
+				<box rightPadding="5">
+					<pen lineWidth="0.5"/>
+				</box>
+				<expression><![CDATA[$F{total_price}]]></expression>
+			</element>
+			<element kind="textField" uuid="33333333-4444-5555-6666-777777777705" x="592" y="0" width="100" height="28" fontSize="8.5" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<expression><![CDATA[$F{payment_method}]]></expression>
+			</element>
+			<element kind="textField" uuid="33333333-4444-5555-6666-777777777706" x="692" y="0" width="110" height="28" fontSize="8.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<expression><![CDATA[$F{payment_status}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="30">
+		<element kind="staticText" uuid="44444444-5555-6666-7777-888888888801" x="0" y="0" width="502" height="26" fontSize="9.5" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box>
+				<pen lineWidth="0.75"/>
+			</box>
+			<text><![CDATA[Total Keseluruhan Transaksi:  ]]></text>
+		</element>
+		<element kind="textField" uuid="44444444-5555-6666-7777-888888888802" x="502" y="0" width="300" height="26" fontSize="9.5" pattern="'Rp '#,##0" bold="true" hTextAlign="Left" vTextAlign="Middle">
+			<box leftPadding="6">
+				<pen lineWidth="0.75"/>
+			</box>
+			<expression><![CDATA[$V{TOTAL_PENDAPATAN}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

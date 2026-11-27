@@ -1,7 +1,6 @@
 package com.mycompany.alamakna_cashier;
 
 import java.util.List;
-import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -14,53 +13,40 @@ public class ProductDaoImpl implements ProductDao {
     @Autowired
     private SessionFactory sessionFactory;
 
-    private Session getCurrentSession() {
-        return sessionFactory.getCurrentSession();
-    }
-
     @Override
     public void save(Product product) {
-        if (product.getStock() != null && product.getStock() <= 0) {
-            product.setAvailable(false);
+        sessionFactory.getCurrentSession().persist(product);
+    }
+
+    @Override
+    public void update(Product product) {
+        sessionFactory.getCurrentSession().merge(product);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        Product p = findById(id);
+        if (p != null) {
+            sessionFactory.getCurrentSession().remove(p);
         }
-        getCurrentSession().persist(product);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Product findById(Integer id) {
-        return getCurrentSession().get(Product.class, id);
+        return sessionFactory.getCurrentSession().get(Product.class, id);
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Product> findAll() {
-        return getCurrentSession()
+        return sessionFactory.getCurrentSession()
                 .createQuery("FROM Product ORDER BY id DESC", Product.class)
                 .list();
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Product> findAvailableProducts() {
-        return getCurrentSession()
-                .createQuery("FROM Product WHERE available = true AND stock > 0 ORDER BY name ASC", Product.class)
+        return sessionFactory.getCurrentSession()
+                .createQuery("FROM Product WHERE available = true AND stock > 0 ORDER BY id DESC", Product.class)
                 .list();
-    }
-
-    @Override
-    public void update(Product product) {
-        if (product.getStock() != null && product.getStock() <= 0) {
-            product.setAvailable(false);
-        }
-        getCurrentSession().merge(product);
-    }
-
-    @Override
-    public void delete(Integer id) {
-        Product product = findById(id);
-        if (product != null) {
-            getCurrentSession().remove(product);
-        }
     }
 }

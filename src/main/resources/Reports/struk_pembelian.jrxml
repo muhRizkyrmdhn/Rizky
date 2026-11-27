@@ -1,0 +1,70 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="struk_pembelian" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="c1d2e3f4-1111-2222-3333-444455556666">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Koneksi_Alamakna"/>
+	<parameter name="KODE_TRANSAKSI" class="java.lang.String"/>
+	<query language="sql"><![CDATA[SELECT transaction_code, customer_name, items_summary, total_price, payment_method, payment_status FROM transactions WHERE transaction_code = $P{KODE_TRANSAKSI}]]></query>
+	<field name="transaction_code" class="java.lang.String"/>
+	<field name="customer_name" class="java.lang.String"/>
+	<field name="items_summary" class="java.lang.String"/>
+	<field name="total_price" class="java.lang.Double"/>
+	<field name="payment_method" class="java.lang.String"/>
+	<field name="payment_status" class="java.lang.String"/>
+	<title height="75">
+		<element kind="staticText" uuid="a1111111-0001-0001-0001-000000000001" x="0" y="0" width="555" height="26" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[ALAMAKNA COFFEE ROASTERY]]></text>
+		</element>
+		<element kind="staticText" uuid="a1111111-0001-0001-0001-000000000002" x="0" y="26" width="555" height="18" fontSize="10.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Struk Bukti Pemesanan Self-Cashier & Custom Coffee Blend]]></text>
+		</element>
+		<element kind="textField" uuid="a1111111-0001-0001-0001-000000000003" x="0" y="46" width="555" height="20" fontSize="9.0" pattern="'Waktu Cetak: 'dd/MM/yyyy HH:mm:ss" hTextAlign="Center" vTextAlign="Middle">
+			<box>
+				<bottomPen lineWidth="1.0" lineStyle="Dashed"/>
+			</box>
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<detail>
+		<band height="310">
+			<element kind="textField" uuid="b2222222-0002-0002-0002-000000000001" x="0" y="10" width="555" height="20" fontSize="10.5" bold="true" vTextAlign="Middle">
+				<expression><![CDATA["Kode Transaksi   : " + $F{transaction_code}]]></expression>
+			</element>
+			<element kind="textField" uuid="b2222222-0002-0002-0002-000000000002" x="0" y="32" width="555" height="20" fontSize="10.5" vTextAlign="Middle">
+				<expression><![CDATA["Nama Pelanggan   : " + $F{customer_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="b2222222-0002-0002-0002-000000000003" x="0" y="54" width="555" height="20" fontSize="10.5" vTextAlign="Middle">
+				<expression><![CDATA["Metode Bayar     : " + $F{payment_method}]]></expression>
+			</element>
+			<element kind="textField" uuid="b2222222-0002-0002-0002-000000000004" x="0" y="76" width="555" height="22" fontSize="10.5" bold="true" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="1.0" lineStyle="Dashed"/>
+				</box>
+				<expression><![CDATA["Status Pembayaran: " + $F{payment_status}]]></expression>
+			</element>
+			<element kind="staticText" uuid="b2222222-0002-0002-0002-000000000006" x="0" y="106" width="555" height="20" fontSize="10.5" bold="true" vTextAlign="Middle">
+				<text><![CDATA[RINCIAN PESANAN:]]></text>
+			</element>
+			<element kind="textField" uuid="b2222222-0002-0002-0002-000000000007" x="0" y="128" width="555" height="80" fontSize="10.0" textAdjust="StretchHeight">
+				<box>
+					<bottomPen lineWidth="1.0" lineStyle="Dashed"/>
+				</box>
+				<expression><![CDATA[$F{items_summary}]]></expression>
+			</element>
+			<element kind="staticText" uuid="b2222222-0002-0002-0002-000000000009" x="0" y="216" width="250" height="28" fontSize="12.0" bold="true" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="1.0" lineStyle="Dashed"/>
+				</box>
+				<text><![CDATA[TOTAL PEMBAYARAN]]></text>
+			</element>
+			<element kind="textField" uuid="b2222222-0002-0002-0002-000000000010" x="250" y="216" width="305" height="28" fontSize="12.5" pattern="'Rp '#,##0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="1.0" lineStyle="Dashed"/>
+				</box>
+				<expression><![CDATA[$F{total_price}]]></expression>
+			</element>
+			<element kind="staticText" uuid="b2222222-0002-0002-0002-000000000012" x="0" y="256" width="555" height="40" fontSize="9.5" hTextAlign="Center" vTextAlign="Middle">
+				<text><![CDATA[Silakan tunjukkan struk ini kepada kasir/admin untuk verifikasi pembayaran.
+Terima kasih telah memesan di ALAMAKNA COFFEE ROASTERY!]]></text>
+			</element>
+		</band>
+	</detail>
+</jasperReport>

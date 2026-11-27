@@ -36,11 +36,11 @@ public class CustomBlend extends Product {
     public String getGrindSize() { return grindSize; }
     public void setGrindSize(String grindSize) { this.grindSize = grindSize; }
 
-    String getNamaProduk() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public String getNamaProduk() {
+        return getName();
     }
 
-    private int getHargaPerGram() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public double getHargaPerGram() {
+        return getPrice() != null ? getPrice() : 0.0;
     }
 }

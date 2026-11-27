@@ -37,9 +37,9 @@ public class main {
         System.out.println("Total data admin di DB     : " + cekDao.findAll().size());
 
         SwingUtilities.invokeLater(() -> {
-            loginForm formLogin = new loginForm();
-            formLogin.setLocationRelativeTo(null);
-            formLogin.setVisible(true);
+            LandingFrame halamanUtama = new LandingFrame();
+            halamanUtama.setLocationRelativeTo(null);
+            halamanUtama.setVisible(true);
         });
     }
 }
